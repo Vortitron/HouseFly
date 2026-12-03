@@ -1,7 +1,7 @@
 # HouseFly 🪰
 
 [![Validate](https://github.com/Vortitron/HouseFly/actions/workflows/validate.yml/badge.svg)](https://github.com/Vortitron/HouseFly/actions/workflows/validate.yml)
-[![hacs](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz)
+[![hacs](https://img.shields.io/badge/HACS-default-41BDF5.svg)](https://hacs.xyz)
 [![project page](https://img.shields.io/badge/write--up-housefly.vome.io-5ad7ff.svg)](https://housefly.vome.io)
 
 **A fruit fly lives in your Home Assistant. Its brain is the real one.**
@@ -904,12 +904,16 @@ your sensors plugged into it.
 
 ## Installation
 
-HouseFly is not in the default catalogue yet, so add it as a custom repository:
-`https://github.com/Vortitron/HouseFly`, category **Integration**. From Home
-Assistant 2026.11 that is under **Settings → Marketplace**, which replaces HACS
-and needs a GitHub sign-in for custom repositories; before 2026.11 it is
-**HACS → ⋮ → Custom repositories**. Install, restart, then **Settings → Devices
-& Services → Add Integration → HouseFly**.
+Search for **HouseFly** in **Settings → Marketplace** (Home Assistant 2026.11
+and later) or in **HACS** (before 2026.11), and install it. Restart if it asks
+you to, then **Settings → Devices & Services → Add Integration → HouseFly**.
+
+It is in the default catalogue since
+[hacs/default#14979](https://github.com/hacs/default/pull/14979). If your store
+does not list it yet, add it as a custom repository instead:
+`https://github.com/Vortitron/HouseFly`, category **Integration**. In the
+Marketplace that needs a GitHub sign-in; in HACS it is **⋮ → Custom
+repositories**.
 
 Every push runs HACS's own validation action and Home Assistant's hassfest, so
 whether this is installable is upstream's verdict rather than ours — currently
