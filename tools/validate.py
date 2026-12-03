@@ -2505,6 +2505,24 @@ def main() -> int:
     check("and no card writes anything but its own literals into innerHTML",
           not offenders, "; ".join(offenders) or "titles, goals and group names go in as text")
 
+    # The reviewer's other point: the house card was loaded in every browser on
+    # every install, and it is drawn for the demo house. It is still served, so
+    # the demo can load it, but HouseFly does not load it for everybody.
+    init_src = (ROOT / "custom_components" / "fly_house" / "__init__.py").read_text()
+    c_start = init_src.index("CARDS = (")
+    cards_ns: dict = {}
+    exec(init_src[c_start:init_src.index(")", c_start) + 1], cards_ns)
+    www = ROOT / "custom_components" / "fly_house" / "www"
+    check("the house card is not loaded on an ordinary install",
+          "housefly-house-card.js" not in cards_ns["CARDS"]
+          and all((www / c).exists() for c in cards_ns["CARDS"]),
+          f"loaded: {', '.join(cards_ns['CARDS'])}")
+    demo_cards = (ROOT / "testbed" / "demo" / "demo_cards.yaml").read_text()
+    check("but it is still served, and the demo package loads it from there",
+          (www / "housefly-house-card.js").exists()
+          and "- /fly_house/housefly-house-card.js" in demo_cards,
+          "a demo house opts in; nobody else runs it")
+
     ok = all(_results)
     print(f"\n{sum(_results)}/{len(_results)} checks passed\n")
     return 0 if ok else 1

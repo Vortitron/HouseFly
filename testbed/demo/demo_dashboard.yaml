@@ -5,6 +5,9 @@
 # Hand-written rather than generated: the prose is the point. The entity ids
 # carry _2 suffixes where an earlier config entry left an orphan registry
 # entry behind and Home Assistant de-duplicated the slug.
+#
+# The house view's custom:housefly-house-card is not loaded by HouseFly itself;
+# put demo_cards.yaml in the box's packages for it.
 title: HouseFly
 views:
 - title: The fly

@@ -45,8 +45,12 @@ _LOGGER = logging.getLogger(__name__)
 PLATFORMS = [Platform.BINARY_SENSOR, Platform.SENSOR]
 _FRONTEND_KEY = f"{DOMAIN}_frontend_registered"
 
-CARDS = ("housefly-overlay.js", "housefly-brain-card.js", "housefly-eye-card.js",
-         "housefly-house-card.js")
+# The cards every install loads. housefly-house-card.js is served alongside
+# them but not loaded: it draws the demo house by that house's own entity ids,
+# so on a real one it draws the demo's four rooms, not yours, and a card that
+# cannot draw your home should not run in everybody's browser. The demo
+# dashboards load it themselves (testbed/demo/demo_cards.yaml).
+CARDS = ("housefly-overlay.js", "housefly-brain-card.js", "housefly-eye-card.js")
 
 # Every service takes an optional target. With one fly in the house it never
 # mattered which fly a call meant; with several, "feed" that reaches all of

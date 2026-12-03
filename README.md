@@ -920,7 +920,8 @@ nothing until you deliberately turn it on.
 
 ### Cards
 
-Both register themselves, so no resource setup is needed.
+The overlay, brain and eye cards register themselves, so no resource setup is
+needed.
 
 ```yaml
 # Lets the fly out onto this dashboard. Draws nothing itself: it reports where
@@ -931,6 +932,12 @@ Both register themselves, so no resource setup is needed.
 # The connectome, with live activity in it.
 - type: custom:housefly-brain-card
 ```
+
+There is also `housefly-house-card`, the floor plan on the demo. It is drawn
+for the demo house and reads that house's entity ids, so it is not loaded on an
+ordinary install. A demo house adds it as a dashboard resource, at
+`/fly_house/housefly-house-card.js` (JavaScript module), or with
+[`testbed/demo/demo_cards.yaml`](testbed/demo/demo_cards.yaml) as a package.
 
 ### Blueprint
 

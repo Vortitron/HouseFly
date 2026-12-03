@@ -1,0 +1,11 @@
+# The house card, for a box that runs the demo house.
+#
+# HouseFly does not load housefly-house-card.js on an ordinary install: it is
+# drawn for this fake house and reads its entity ids, so anywhere else it would
+# draw these four rooms rather than that home's. It is still served at
+# /fly_house/, and this loads it on a box that wants it. As a package, the list
+# merges with any extra_module_url in configuration.yaml rather than replacing
+# it.
+frontend:
+  extra_module_url:
+    - /fly_house/housefly-house-card.js

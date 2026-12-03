@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.24.2 — the house card stays at the demo
+
+The other half of the Marketplace review
+([hacs/default#14979](https://github.com/hacs/default/pull/14979)): the house
+card was loaded in every browser on every install, and it is drawn for the
+demo house by that house's own entity ids. On a real home it draws the demo's
+four rooms, whatever the house is actually like, lit wherever one of its
+entities happens to share a demo name.
+
+HouseFly no longer loads it. It is still served at
+`/fly_house/housefly-house-card.js`, so a demo house can add it as a dashboard
+resource or with the new `testbed/demo/demo_cards.yaml` package, which both
+public demos now use. The overlay, brain and eye cards load as before. Check 17
+covers both halves.
+
 ## 2.24.1 — nothing it is told becomes markup
 
 A security fix, found in review for the Home Assistant Marketplace
