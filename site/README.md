@@ -22,6 +22,20 @@ title. The media it plays sit outside the repository, under
 sudo install -d /var/www/housefly/doom && sudo cp site/doom/index.html /var/www/housefly/doom/index.html
 ```
 
+## Mosaic with no Home Assistant
+
+https://housefly.vome.io/mosaic/live/ runs Mosaic on a made-up house in the
+browser, on Home Assistant's `embed.js`, for blog posts and anyone who won't
+sign in to the demo home. `/mosaic` is still the guest link to the real one.
+The page and its house live in the Mosaic repository (`tools/embed/index.html`);
+it loads nothing from demo.home-assistant.io until the visitor presses start.
+Deploy it with the card built beside it:
+
+```bash
+sudo install -d /var/www/housefly/mosaic/live
+sudo cp ~/mosaic/tools/embed/index.html ~/mosaic/dist/mosaic.js /var/www/housefly/mosaic/live/
+```
+
 ## The demo link
 
 `/demo` is an nginx 302 to the hosted demo's guest sign-in, so the token is not
