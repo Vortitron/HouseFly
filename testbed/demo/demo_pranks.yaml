@@ -14,8 +14,14 @@
 # Three kinds, because they are different questions:
 #   garage  - something that never happens: the garage door motor runs. Only a
 #             whole-house fly watches switches like that one.
-#   lights  - every light on at once, at whatever hour it happens to be:
-#             familiar things in an unfamiliar arrangement.
+#   lights  - every light flipped, at whatever hour it happens to be: those
+#             that are on go off and those that are off come on. Familiar
+#             things in an unfamiliar arrangement. Until 2026-12-03 this was
+#             "every light on", which on the Swarm changed nothing: a fly can
+#             only ever turn a light on (or dim it), nothing else there turns
+#             one off, so all four had been on for weeks and every lights
+#             prank was a no-op. A fly smells a light as on or off, not by its
+#             brightness, so the flip is the change it can actually notice.
 #   visitor - somebody walking round the house, which nobody normally does
 #             here (the people simulation is off): the occupancy sensors the
 #             day and night flies watch come alive.
@@ -78,9 +84,19 @@ automation:
                 data:
                   scene_id: housefly_prank_before
                   snapshot_entities: "{{ lights }}"
-              - action: light.turn_on
-                target:
-                  entity_id: "{{ lights }}"
+              - variables:
+                  lit: "{{ lights | select('is_state', 'on') | list }}"
+                  dark: "{{ lights | reject('is_state', 'on') | list }}"
+              - if: "{{ lit | count > 0 }}"
+                then:
+                  - action: light.turn_off
+                    target:
+                      entity_id: "{{ lit }}"
+              - if: "{{ dark | count > 0 }}"
+                then:
+                  - action: light.turn_on
+                    target:
+                      entity_id: "{{ dark }}"
               - delay: "00:20:00"
               - action: scene.turn_on
                 target:

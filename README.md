@@ -478,8 +478,9 @@ and heard three times, one to six minutes in; the first time, the day fly put
 99% of its trace on the living-room occupancy sensor the visitor had switched
 on, and the night fly said "not at this hour". The garage motor ran four times
 and the whole-house fly heard none of them, as the table above says it would.
-Every light on at 3am, planted once, went unheard by all four flies, although
-the lived-in test above hears its offline twin. Three of eight in all.
+Every light on at 3am, planted once, went unheard by all four flies; it turned
+out to have changed nothing they could smell (see below). Three of eight in
+all, or three of the seven that changed anything.
 
 There was one false alarm in about forty fly-days: the whole-house fly, which
 blamed the other flies' Kenyon-cell counts, network activity and memory —
@@ -489,16 +490,35 @@ swept up (see [below](#watching-is-free-touching-is-not)).
 That was not the whole cause. Nine more days of 2.23.0 (17–26 November) heard
 the visitor four times out of four (the day fly three, the night fly three),
 the garage once more not at all, and every light on — at 2am and at 4pm —
-not at all either, so the lights are now three misses of three, a gap rather
-than bad luck. The whole-house fly raised two more false alarms and the small
+not at all either. The whole-house fly raised two more false alarms and the small
 flies none. Both were marginal: a two-minute average of 0.1003 against a line
 of 0.10. Only one of the eleven suspects they named was the kind of entity
 2.24.0 stops sweeping; the rest were the house and the other flies'
 behaviour. The plainer pattern is that a whole-house fly rests closer to the
 line: its settled novelty sits near 0.08, the small flies' near 0.04. So
-across nineteen days: visitors 7 of 7, lights 0 of 3, garage 0 of 5; three
+across nineteen days: visitors 7 of 7, garage 0 of 5, lights 0 of 3; three
 false alarms, all from the one fly that watches everything, and none from the
 three that watch a list.
+
+The lights were never a gap in the fly. A fly can only turn a light on or dim
+it, never off — it nudges a lamp, it does not black out a room — and nothing
+else on the Swarm turns one off. So all four lights there had been on for
+weeks, "every light on" changed nothing, and a fly smells a light as on or
+off, not by its brightness. Both light pranks after 27 November found all
+four already on and left them on; the three before are past the recorder, but
+nothing that ran then could turn a light off. From 3 December the prank flips
+every light instead, which on the Swarm is a blackout. Section 18 checks the
+three facts and the new prank.
+
+Then 2.24, scored from 27 November (when the whole-house fly finished
+relearning without the machinery) to 3 December: six and a half days, about
+26 fly-days. No fly raised a false alarm. The visitor came twice and was heard
+twice — on 30 November by the day, night and whole-house flies, on 2 December
+by the day fly alone. The garage ran once, unheard. The whole-house fly's
+settled novelty has come down from about 0.08 to 0.066–0.071, further from the
+line. That is encouraging rather than proof: at the 2.23.0 rate of one false
+alarm every six days or so, a clean week happens by chance about one time in
+three.
 
 One implementation note, because it is a limit of the data rather than a
 choice. Habituation is held per Kenyon cell, not per synapse: the pack

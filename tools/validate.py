@@ -2523,6 +2523,39 @@ def main() -> int:
           and "- /fly_house/housefly-house-card.js" in demo_cards,
           "a demo house opts in; nobody else runs it")
 
+    print("\n18. The lights prank changes something a fly can smell")
+    # "Every light on" was planted five times on the Swarm and heard none, and
+    # it never changed anything: a fly only ever turns a light on or dims it,
+    # nothing else there turns one off, so all four were on for weeks. The
+    # three facts that made it a no-op, and the prank that replaces it.
+    bright = numeric(_NS(state="on", attributes={"brightness": 255}), None, "light.k")
+    dim = numeric(_NS(state="on", attributes={"brightness": 13}), None, "light.k")
+    dark = numeric(_NS(state="off", attributes={}), None, "light.k")
+    check("a fly smells a light as on or off, not by its brightness",
+          bright.value == dim.value == 1.0 and dark.value == 0.0,
+          f"full {bright.value}, 5% {dim.value}, off {dark.value}")
+    light_services = {safety.describe_action("light.k", v)["service"]
+                      for v in (0.0, 0.01, 0.5, 1.0)}
+    check("and a fly can only ever turn a light on, never off",
+          light_services == {"light.turn_on"},
+          f"motor values 0..1 give {sorted(light_services)}: a lamp is nudged, a room is not blacked out")
+    pranks = _yaml.safe_load((ROOT / "testbed" / "demo" / "demo_pranks.yaml").read_text())
+    prank = next(a for a in pranks["automation"] if a["id"] == "housefly_prank")
+    choose = next(step["choose"] for step in prank["actions"] if "choose" in step)
+    lights_branch = next(c["sequence"] for c in choose if "'lights'" in str(c["conditions"]))
+
+    def _prank_actions(steps):
+        for st in steps:
+            if "action" in st:
+                yield st["action"]
+            for key in ("then", "else", "sequence"):
+                if key in st:
+                    yield from _prank_actions(st[key])
+    prank_acts = set(_prank_actions(lights_branch))
+    check("so the lights prank flips them, turning lit ones off, and puts them back",
+          {"scene.create", "light.turn_off", "light.turn_on", "scene.turn_on"} <= prank_acts,
+          f"lights prank calls {sorted(prank_acts)}")
+
     ok = all(_results)
     print(f"\n{sum(_results)}/{len(_results)} checks passed\n")
     return 0 if ok else 1
